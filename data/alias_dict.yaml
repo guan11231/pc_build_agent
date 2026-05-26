@@ -1,0 +1,83 @@
+# Alias normalisation table.
+# Used later by the Parser L2 stage to map short/colloquial product names
+# observed in PTT menu posts to canonical Component ids.
+#
+# Format: arbitrary alias string  →  canonical component id
+# Keep this list curated by hand; do not auto-generate from seed_components.yaml
+# alone — the value comes from including aliases that real users actually write
+# in PC_Shopping posts (which is a superset of model strings).
+aliases:
+  # CPU
+  R5 7500F:              cpu_amd_ryzen_5_7500f
+  Ryzen 5 7500F:         cpu_amd_ryzen_5_7500f
+  7500F:                 cpu_amd_ryzen_5_7500f
+  R5 7600:               cpu_amd_ryzen_5_7600
+  Ryzen 5 7600:          cpu_amd_ryzen_5_7600
+  R7 7700X:              cpu_amd_ryzen_7_7700x
+  7700X:                 cpu_amd_ryzen_7_7700x
+  R5 8500G:              cpu_amd_ryzen_5_8500g
+  8500G:                 cpu_amd_ryzen_5_8500g
+  i5-13400:              cpu_intel_core_i5_13400
+  13400:                 cpu_intel_core_i5_13400
+  i5-14400F:             cpu_intel_core_i5_14400f
+  14400F:                cpu_intel_core_i5_14400f
+  i7-14700K:             cpu_intel_core_i7_14700k
+  14700K:                cpu_intel_core_i7_14700k
+  i3-13100:              cpu_intel_core_i3_13100
+  13100:                 cpu_intel_core_i3_13100
+
+  # GPU
+  RTX 4060:              gpu_nvidia_rtx_4060
+  "4060":                gpu_nvidia_rtx_4060
+  RTX 4060 Ti:           gpu_nvidia_rtx_4060_ti
+  4060 Ti:               gpu_nvidia_rtx_4060_ti
+  4060Ti:                gpu_nvidia_rtx_4060_ti
+  RTX 4070:              gpu_nvidia_rtx_4070
+  "4070":                gpu_nvidia_rtx_4070
+  RTX 4070 Super:        gpu_nvidia_rtx_4070_super
+  4070 Super:            gpu_nvidia_rtx_4070_super
+  4070S:                 gpu_nvidia_rtx_4070_super
+  RX 7600:               gpu_amd_rx_7600
+  "7600":                gpu_amd_rx_7600
+  RX 7700 XT:            gpu_amd_rx_7700_xt
+  7700 XT:               gpu_amd_rx_7700_xt
+  7700XT:                gpu_amd_rx_7700_xt
+
+  # MB
+  B650 Tomahawk:         mb_msi_mag_b650_tomahawk
+  MAG B650:              mb_msi_mag_b650_tomahawk
+  TUF B650M:             mb_asus_tuf_b650m_plus
+  B650M-Plus:            mb_asus_tuf_b650m_plus
+  B760-A:                mb_msi_pro_b760_a
+  B760M Pro RS:          mb_asrock_b760m_pro_rs
+  Strix X670E-A:         mb_asus_rog_strix_x670e_a
+  X670E-A:               mb_asus_rog_strix_x670e_a
+  Z790 Tomahawk:         mb_msi_mag_z790_tomahawk
+
+  # RAM
+  Fury Beast 32GB:       ram_kingston_fury_beast_32g_ddr5_6000
+  Crucial Pro 16GB:      ram_crucial_pro_16g_ddr5_5200
+  Trident Z5 32GB:       ram_gskill_trident_z5_32g_ddr5_6000
+
+  # SSD
+  Samsung 980 1TB:       ssd_samsung_980_1tb
+  SN770 1TB:             ssd_wd_sn770_1tb
+  KC3000 2TB:            ssd_kingston_kc3000_2tb
+  MX500 500GB:           ssd_crucial_mx500_500gb
+
+  # PSU
+  Focus GX-650:          psu_seasonic_focus_gx_650
+  RM850x:                psu_corsair_rm850x
+  Hydro G Pro 550:       psu_fsp_hydro_g_550
+
+  # CASE
+  LANCOOL 215:           case_lianli_lancool_215
+  NR200P:                case_coolermaster_nr200p
+  Pop Air:               case_fractal_design_pop_air
+  P400A:                 case_phanteks_eclipse_p400a
+
+  # COOLER
+  NH-U12S redux:         cooler_noctua_nh_u12s_redux
+  AK620:                 cooler_deepcool_ak620
+  PA120 SE:              cooler_thermalright_peerless_assassin_120_se
+  Hyper 212 EVO V2:      cooler_coolermaster_hyper_212_evo_v2

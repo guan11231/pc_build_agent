@@ -1,0 +1,592 @@
+# Seed components for the pc-agent MVP.
+#
+# Seed prices are sample MVP data and may not reflect real-time market prices.
+# Live prices are intended to come from PriceProvider implementations (e.g. a
+# future CoolPC adapter) writing into the component_prices table; this file
+# only populates the seed_price_twd fallback.
+#
+# Counts:
+#   CPU:    8   GPU:    6   MB:     6   RAM:    5
+#   SSD:    4   PSU:    5   CASE:   4   COOLER: 4
+#   total: 42
+#
+# Coverage:
+#   * gaming build           — discrete GPUs, AM5 / LGA1700 CPUs without iGPU work.
+#   * office iGPU build      — Ryzen 8500G / i5-13400 / i3-13100 have has_igpu=true.
+#   * office dGPU build      — entry-tier discrete GPU (e.g. RX 7600) at <= 15% budget.
+components:
+
+  # ---------------------------------------------------------------- CPU
+  - id: cpu_amd_ryzen_5_7500f
+    type: cpu
+    brand: AMD
+    model: Ryzen 5 7500F
+    aliases: [R5 7500F, 7500F, Ryzen5 7500F]
+    spec:
+      kind: cpu
+      socket: AM5
+      tdp_w: 65
+      cores: 6
+      threads: 12
+      has_igpu: false
+      stock_cooler_included: false
+    seed_price_twd: 5500
+
+  - id: cpu_amd_ryzen_5_7600
+    type: cpu
+    brand: AMD
+    model: Ryzen 5 7600
+    aliases: [R5 7600, 7600 non-X, Ryzen 5 7600 (Wraith Stealth)]
+    spec:
+      kind: cpu
+      socket: AM5
+      tdp_w: 65
+      cores: 6
+      threads: 12
+      has_igpu: true
+      stock_cooler_included: true
+    seed_price_twd: 7200
+
+  - id: cpu_amd_ryzen_7_7700x
+    type: cpu
+    brand: AMD
+    model: Ryzen 7 7700X
+    aliases: [R7 7700X, 7700X]
+    spec:
+      kind: cpu
+      socket: AM5
+      tdp_w: 105
+      cores: 8
+      threads: 16
+      has_igpu: true
+      stock_cooler_included: false
+    seed_price_twd: 10500
+
+  - id: cpu_amd_ryzen_5_8500g
+    type: cpu
+    brand: AMD
+    model: Ryzen 5 8500G
+    aliases: [R5 8500G, 8500G, APU 8500G]
+    spec:
+      kind: cpu
+      socket: AM5
+      tdp_w: 65
+      cores: 6
+      threads: 12
+      has_igpu: true
+      stock_cooler_included: true
+    seed_price_twd: 5800
+
+  - id: cpu_intel_core_i5_13400
+    type: cpu
+    brand: Intel
+    model: Core i5-13400
+    aliases: [i5-13400, i5 13400, "13400"]
+    spec:
+      kind: cpu
+      socket: LGA1700
+      tdp_w: 65
+      cores: 10
+      threads: 16
+      has_igpu: true
+      stock_cooler_included: true
+    seed_price_twd: 6800
+
+  - id: cpu_intel_core_i5_14400f
+    type: cpu
+    brand: Intel
+    model: Core i5-14400F
+    aliases: [i5-14400F, i5 14400F, 14400F]
+    spec:
+      kind: cpu
+      socket: LGA1700
+      tdp_w: 65
+      cores: 10
+      threads: 16
+      has_igpu: false
+      stock_cooler_included: true
+    seed_price_twd: 6200
+
+  - id: cpu_intel_core_i7_14700k
+    type: cpu
+    brand: Intel
+    model: Core i7-14700K
+    aliases: [i7-14700K, i7 14700K, 14700K]
+    spec:
+      kind: cpu
+      socket: LGA1700
+      tdp_w: 125
+      cores: 20
+      threads: 28
+      has_igpu: true
+      stock_cooler_included: false
+    seed_price_twd: 13500
+
+  - id: cpu_intel_core_i3_13100
+    type: cpu
+    brand: Intel
+    model: Core i3-13100
+    aliases: [i3-13100, i3 13100, "13100"]
+    spec:
+      kind: cpu
+      socket: LGA1700
+      tdp_w: 60
+      cores: 4
+      threads: 8
+      has_igpu: true
+      stock_cooler_included: true
+    seed_price_twd: 4200
+
+  # ---------------------------------------------------------------- GPU
+  - id: gpu_nvidia_rtx_4060
+    type: gpu
+    brand: NVIDIA
+    model: GeForce RTX 4060
+    aliases: [RTX 4060, "4060"]
+    spec:
+      kind: gpu
+      vram_gb: 8
+      tdp_w: 115
+      length_mm: 240
+      power_connector: 8pin
+      tier: mid
+    seed_price_twd: 9500
+
+  - id: gpu_nvidia_rtx_4060_ti
+    type: gpu
+    brand: NVIDIA
+    model: GeForce RTX 4060 Ti
+    aliases: [RTX 4060 Ti, 4060 Ti, 4060Ti]
+    spec:
+      kind: gpu
+      vram_gb: 8
+      tdp_w: 165
+      length_mm: 270
+      power_connector: 8pin
+      tier: mid
+    seed_price_twd: 13500
+
+  - id: gpu_nvidia_rtx_4070
+    type: gpu
+    brand: NVIDIA
+    model: GeForce RTX 4070
+    aliases: [RTX 4070, "4070"]
+    spec:
+      kind: gpu
+      vram_gb: 12
+      tdp_w: 200
+      length_mm: 270
+      power_connector: 12VHPWR
+      tier: high
+    seed_price_twd: 18000
+
+  - id: gpu_nvidia_rtx_4070_super
+    type: gpu
+    brand: NVIDIA
+    model: GeForce RTX 4070 Super
+    aliases: [RTX 4070 Super, 4070 Super, 4070S]
+    spec:
+      kind: gpu
+      vram_gb: 12
+      tdp_w: 220
+      length_mm: 280
+      power_connector: 12VHPWR
+      tier: high
+    seed_price_twd: 22000
+
+  - id: gpu_amd_rx_7600
+    type: gpu
+    brand: AMD
+    model: Radeon RX 7600
+    aliases: [RX 7600, "7600"]
+    spec:
+      kind: gpu
+      vram_gb: 8
+      tdp_w: 165
+      length_mm: 270
+      power_connector: 8pin
+      tier: mid
+    seed_price_twd: 8500
+
+  - id: gpu_amd_rx_7700_xt
+    type: gpu
+    brand: AMD
+    model: Radeon RX 7700 XT
+    aliases: [RX 7700 XT, 7700 XT, 7700XT]
+    spec:
+      kind: gpu
+      vram_gb: 12
+      tdp_w: 245
+      length_mm: 280
+      power_connector: 8pin
+      tier: high
+    seed_price_twd: 14500
+
+  # ---------------------------------------------------------------- MB
+  - id: mb_msi_mag_b650_tomahawk
+    type: mb
+    brand: MSI
+    model: MAG B650 Tomahawk WiFi
+    aliases: [B650 Tomahawk, MAG B650]
+    spec:
+      kind: mb
+      socket: AM5
+      form_factor: atx
+      ram_gen: ddr5
+      ram_slots: 4
+      m2_slots: 2
+      chipset: B650
+    seed_price_twd: 4500
+
+  - id: mb_asus_tuf_b650m_plus
+    type: mb
+    brand: ASUS
+    model: TUF Gaming B650M-Plus
+    aliases: [TUF B650M, B650M-Plus]
+    spec:
+      kind: mb
+      socket: AM5
+      form_factor: matx
+      ram_gen: ddr5
+      ram_slots: 4
+      m2_slots: 2
+      chipset: B650
+    seed_price_twd: 4000
+
+  - id: mb_msi_pro_b760_a
+    type: mb
+    brand: MSI
+    model: PRO B760-A WiFi
+    aliases: [B760-A, MSI PRO B760-A]
+    spec:
+      kind: mb
+      socket: LGA1700
+      form_factor: atx
+      ram_gen: ddr5
+      ram_slots: 4
+      m2_slots: 2
+      chipset: B760
+    seed_price_twd: 4200
+
+  - id: mb_asrock_b760m_pro_rs
+    type: mb
+    brand: ASRock
+    model: B760M Pro RS
+    aliases: [B760M Pro RS, ASRock B760M]
+    spec:
+      kind: mb
+      socket: LGA1700
+      form_factor: matx
+      ram_gen: ddr5
+      ram_slots: 4
+      m2_slots: 1
+      chipset: B760
+    seed_price_twd: 3500
+
+  - id: mb_asus_rog_strix_x670e_a
+    type: mb
+    brand: ASUS
+    model: ROG Strix X670E-A Gaming WiFi
+    aliases: [Strix X670E-A, X670E-A]
+    spec:
+      kind: mb
+      socket: AM5
+      form_factor: atx
+      ram_gen: ddr5
+      ram_slots: 4
+      m2_slots: 4
+      chipset: X670E
+    seed_price_twd: 8500
+
+  - id: mb_msi_mag_z790_tomahawk
+    type: mb
+    brand: MSI
+    model: MAG Z790 Tomahawk WiFi
+    aliases: [Z790 Tomahawk, MAG Z790]
+    spec:
+      kind: mb
+      socket: LGA1700
+      form_factor: atx
+      ram_gen: ddr5
+      ram_slots: 4
+      m2_slots: 4
+      chipset: Z790
+    seed_price_twd: 7800
+
+  # ---------------------------------------------------------------- RAM
+  - id: ram_kingston_fury_beast_32g_ddr5_6000
+    type: ram
+    brand: Kingston
+    model: FURY Beast 32GB (2x16GB) DDR5-6000
+    aliases: [Fury Beast 32GB, KF560 32GB]
+    spec:
+      kind: ram
+      gen: ddr5
+      capacity_gb: 32
+      speed_mhz: 6000
+      modules: 2
+    seed_price_twd: 3200
+
+  - id: ram_crucial_pro_16g_ddr5_5200
+    type: ram
+    brand: Crucial
+    model: Pro 16GB (2x8GB) DDR5-5200
+    aliases: [Crucial Pro 16GB, CP 16GB DDR5]
+    spec:
+      kind: ram
+      gen: ddr5
+      capacity_gb: 16
+      speed_mhz: 5200
+      modules: 2
+    seed_price_twd: 1500
+
+  - id: ram_gskill_trident_z5_32g_ddr5_6000
+    type: ram
+    brand: G.Skill
+    model: Trident Z5 32GB (2x16GB) DDR5-6000
+    aliases: [Trident Z5 32GB, F5-6000J3036F]
+    spec:
+      kind: ram
+      gen: ddr5
+      capacity_gb: 32
+      speed_mhz: 6000
+      modules: 2
+    seed_price_twd: 3500
+
+  - id: ram_tforce_delta_16g_ddr5_6000
+    type: ram
+    brand: T-Force
+    model: Delta RGB 16GB (2x8GB) DDR5-6000
+    aliases: [T-Force Delta 16GB, Delta RGB 16G]
+    spec:
+      kind: ram
+      gen: ddr5
+      capacity_gb: 16
+      speed_mhz: 6000
+      modules: 2
+    seed_price_twd: 1800
+
+  - id: ram_crucial_classic_32g_ddr5_5600
+    type: ram
+    brand: Crucial
+    model: Classic 32GB (2x16GB) DDR5-5600
+    aliases: [Crucial 32GB DDR5-5600, CT 32GB DDR5]
+    spec:
+      kind: ram
+      gen: ddr5
+      capacity_gb: 32
+      speed_mhz: 5600
+      modules: 2
+    seed_price_twd: 2800
+
+  # ---------------------------------------------------------------- SSD
+  - id: ssd_samsung_980_1tb
+    type: ssd
+    brand: Samsung
+    model: 980 1TB NVMe
+    aliases: [Samsung 980 1TB, MZ-V8V1T0BW]
+    spec:
+      kind: ssd
+      capacity_gb: 1000
+      interface: nvme
+      read_mb_s: 3500
+    seed_price_twd: 2300
+
+  - id: ssd_wd_sn770_1tb
+    type: ssd
+    brand: Western Digital
+    model: SN770 1TB NVMe
+    aliases: [SN770 1TB, WD SN770]
+    spec:
+      kind: ssd
+      capacity_gb: 1000
+      interface: nvme
+      read_mb_s: 5150
+    seed_price_twd: 2400
+
+  - id: ssd_kingston_kc3000_2tb
+    type: ssd
+    brand: Kingston
+    model: KC3000 2TB NVMe
+    aliases: [KC3000 2TB, Kingston KC3000]
+    spec:
+      kind: ssd
+      capacity_gb: 2000
+      interface: nvme
+      read_mb_s: 7000
+    seed_price_twd: 4500
+
+  - id: ssd_crucial_mx500_500gb
+    type: ssd
+    brand: Crucial
+    model: MX500 500GB SATA
+    aliases: [MX500 500GB, Crucial MX500]
+    spec:
+      kind: ssd
+      capacity_gb: 500
+      interface: sata
+      read_mb_s: 560
+    seed_price_twd: 1500
+
+  # ---------------------------------------------------------------- PSU
+  - id: psu_seasonic_focus_gx_650
+    type: psu
+    brand: Seasonic
+    model: Focus GX-650
+    aliases: [Focus GX-650, Seasonic 650W Gold]
+    spec:
+      kind: psu
+      wattage: 650
+      efficiency: "80+ Gold"
+      modular_bool: true
+    seed_price_twd: 2500
+
+  - id: psu_corsair_rm850x
+    type: psu
+    brand: Corsair
+    model: RM850x
+    aliases: [Corsair RM850x, RM850x 2021]
+    spec:
+      kind: psu
+      wattage: 850
+      efficiency: "80+ Gold"
+      modular_bool: true
+    seed_price_twd: 3800
+
+  - id: psu_fsp_hydro_g_550
+    type: psu
+    brand: FSP
+    model: Hydro G Pro 550W
+    aliases: [Hydro G Pro 550, FSP 550W]
+    spec:
+      kind: psu
+      wattage: 550
+      efficiency: "80+ Bronze"
+      modular_bool: false
+    seed_price_twd: 1800
+
+  - id: psu_coolermaster_mwe_gold_750
+    type: psu
+    brand: Cooler Master
+    model: MWE Gold 750 V2
+    aliases: [MWE Gold 750, CM 750W Gold]
+    spec:
+      kind: psu
+      wattage: 750
+      efficiency: "80+ Gold"
+      modular_bool: true
+    seed_price_twd: 2800
+
+  - id: psu_antec_signature_1000
+    type: psu
+    brand: Antec
+    model: Signature 1000W
+    aliases: [Antec Signature 1000, SP1000]
+    spec:
+      kind: psu
+      wattage: 1000
+      efficiency: "80+ Platinum"
+      modular_bool: true
+    seed_price_twd: 6500
+
+  # ---------------------------------------------------------------- CASE
+  - id: case_lianli_lancool_215
+    type: case
+    brand: Lian Li
+    model: LANCOOL 215
+    aliases: [LANCOOL 215, Lancool 215]
+    spec:
+      kind: case
+      form_factor_support: [atx, matx]
+      max_gpu_length_mm: 384
+      max_cooler_height_mm: 176
+    seed_price_twd: 2800
+
+  - id: case_coolermaster_nr200p
+    type: case
+    brand: Cooler Master
+    model: MasterBox NR200P
+    aliases: [NR200P, MasterBox NR200P]
+    spec:
+      kind: case
+      form_factor_support: [itx, matx]
+      max_gpu_length_mm: 330
+      max_cooler_height_mm: 155
+    seed_price_twd: 2900
+
+  - id: case_fractal_design_pop_air
+    type: case
+    brand: Fractal Design
+    model: Pop Air
+    aliases: [Fractal Pop Air, Pop Air]
+    spec:
+      kind: case
+      form_factor_support: [atx, matx, itx]
+      max_gpu_length_mm: 365
+      max_cooler_height_mm: 170
+    seed_price_twd: 2200
+
+  - id: case_phanteks_eclipse_p400a
+    type: case
+    brand: Phanteks
+    model: Eclipse P400A
+    aliases: [Eclipse P400A, P400A]
+    spec:
+      kind: case
+      form_factor_support: [atx, matx, itx]
+      max_gpu_length_mm: 420
+      max_cooler_height_mm: 160
+    seed_price_twd: 2500
+
+  # ---------------------------------------------------------------- COOLER
+  - id: cooler_noctua_nh_u12s_redux
+    type: cooler
+    brand: Noctua
+    model: NH-U12S redux
+    aliases: [NH-U12S redux, Noctua U12S]
+    spec:
+      kind: cooler
+      socket_support: [AM4, AM5, LGA1700, LGA1851]
+      tdp_rating_w: 180
+      height_mm: 158
+      noise_db: 21.6
+    seed_price_twd: 1500
+
+  - id: cooler_deepcool_ak620
+    type: cooler
+    brand: DeepCool
+    model: AK620
+    aliases: [DeepCool AK620, AK620]
+    spec:
+      kind: cooler
+      socket_support: [AM4, AM5, LGA1700, LGA1851]
+      tdp_rating_w: 260
+      height_mm: 160
+      noise_db: 28.0
+    seed_price_twd: 1900
+
+  - id: cooler_thermalright_peerless_assassin_120_se
+    type: cooler
+    brand: Thermalright
+    model: Peerless Assassin 120 SE
+    aliases: [PA120 SE, Peerless Assassin SE]
+    spec:
+      kind: cooler
+      socket_support: [AM4, AM5, LGA1700, LGA1851]
+      tdp_rating_w: 245
+      height_mm: 157
+      noise_db: 25.6
+    seed_price_twd: 1100
+
+  - id: cooler_coolermaster_hyper_212_evo_v2
+    type: cooler
+    brand: Cooler Master
+    model: Hyper 212 EVO V2
+    aliases: [Hyper 212 EVO V2, CM 212 EVO]
+    spec:
+      kind: cooler
+      socket_support: [AM4, AM5, LGA1700]
+      tdp_rating_w: 150
+      height_mm: 158
+      noise_db: 26.0
+    seed_price_twd: 900

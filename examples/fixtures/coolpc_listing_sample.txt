@@ -1,0 +1,17 @@
+# CoolPC listing sample — used by run_mvp_demo.py and tests.
+# Format: one entry per line, "Product Name, [currency]Price".
+# Names below match seed components in data/seed_components.yaml.
+# Prices intentionally differ slightly from seed_price_twd so the demo
+# shows the effective-price layer picking up coolpc (fresh) over seed.
+AMD Ryzen 5 7500F 六核心處理器, $5,490
+Intel Core i5-14400F, 6,300
+MSI MAG B650 Tomahawk WiFi, NT$4,490
+ASUS TUF Gaming B650M-Plus, 3,990
+Kingston FURY Beast 32GB (2x16GB) DDR5-6000, 3,250
+Samsung 980 1TB NVMe, 2,250
+WD SN770 1TB NVMe, 2,390
+Seasonic Focus GX-650, 2,550
+Phanteks Eclipse P400A, 2,490
+GeForce RTX 4070, 18,500
+Radeon RX 7700 XT, 14,290
+Thermalright Peerless Assassin 120 SE, 1,090

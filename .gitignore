@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtualenv / package manager
+.venv/
+venv/
+.python-version
+
+# Environment
+.env
+
+# Editors
+.vscode/
+.idea/
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Project data
+data/*.db
+data/*.db-journal
+logs/
+
+# Demo / run outputs (scripts/run_mvp_demo.py writes outputs/demo_report.json
+# by default; users may also dump to /tmp/*.db or /tmp/*.json).
+outputs/
+*.tmp
